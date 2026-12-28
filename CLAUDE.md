@@ -6,7 +6,7 @@ tylko, skąd je czytać. Nie twórz drugiego zbioru zasad obok.
 
 | Gdzie pracujesz | Skąd czytasz AI Brain |
 |---|---|
-| Sesja na Macu | hook startowy już wstrzyknął `00_START_HERE/SYSTEM_MAP.md` i kartę model+effort - nic nie rób |
+| Sesja na Macu | hook startowy podał w całości sekcję „Zawsze aktywne” z `00_START_HERE/SYSTEM_MAP.md` - obowiązuje; zasady tematu czytaj konektorem; kartę `00_START_HERE/MODEL_EFFORT_CARD.md` przeczytaj przed większym zadaniem |
 | **Sesja chmurowa** (claude.ai/code, zmienna `CLAUDE_CODE_REMOTE`) | dopnij do sesji repozytorium `Marcin-Krokowski-Fotografia-Eventowa/ai-brain-marcin-krokowski` (tylko odczyt), przeczytaj `00_START_HERE/SYSTEM_MAP.md` i `00_START_HERE/MODEL_EFFORT_CARD.md`, potem tylko moduł pod zadanie |
 
 Konektor „AI Brain" (MCP online) czyta `main` z GitHuba i jest źródłem zasad dla
