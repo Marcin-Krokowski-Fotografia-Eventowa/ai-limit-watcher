@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dlaczego limit Claude Code szybciej znika po przerwie?</title>
+  <meta name="description" content="Po przerwie Claude może znów czytać całą rozmowę. Zobacz, co zmierzyłem u pomocnika, i dopisz do CLAUDE.md zasadę na czas długich zadań.">
+  <link rel="canonical" href="https://limitwatcher.app/pl/poradniki/limit-claude-code-po-przerwie/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/limit-claude-code-po-przerwie/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <link rel="icon" href="../../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/pl/poradniki/limit-claude-code-po-przerwie/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Dlaczego limit Claude Code szybciej znika po przerwie?">
+  <meta property="og:description" content="Po przerwie Claude może znów czytać całą rozmowę. Zobacz, co zmierzyłem u pomocnika, i dopisz do CLAUDE.md zasadę na czas długich zadań.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../brand.css">
+  <link rel="stylesheet" href="../../../guides/guides.css">
+  <script defer src="../../../guides/copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Dlaczego limit Claude Code szybciej znika po przerwie?",
+      "description": "Po przerwie Claude może znów czytać całą rozmowę. Zobacz, co zmierzyłem u pomocnika, i dopisz do CLAUDE.md zasadę na czas długich zadań.",
+      "image": "https://limitwatcher.app/guides/plansze/claude-code-usage-limit-after-break-pl.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "pl",
+      "mainEntityOfPage": "https://limitwatcher.app/pl/poradniki/limit-claude-code-po-przerwie/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Poradniki</a>
+      <nav class="lang-switch" aria-label="Język">
+        <a href="../../../guides/claude-code-usage-limit-after-break/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="pl" hreflang="pl" aria-current="page">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Dlaczego limit Claude Code szybciej znika po przerwie?</h1>
+      <p class="lead">Po dłuższej przerwie nawet sprawdzenie, czy zadanie się skończyło, może zużyć sporo limitu, bo Claude Code musi ponownie przeczytać rozmowę. Dlatego proszę Claude’a, żeby uruchomił długie polecenie w tle i poczekał na powiadomienie o zakończeniu.</p>
+      <h2>Jak długa musi być przerwa?</h2>
+      <p>Pamięć podręczna przechowuje przez krótki czas to, co Claude już przeczytał. Jak długo działa przy domyślnych ustawieniach?</p>
+      <ul><li><strong>Około godziny</strong> w zwykłej rozmowie, gdy mieścisz się w limicie abonamentu.</li><li><strong>5 minut</strong> u pomocnika, nawet w ramach abonamentu. Pomocnik to dodatkowy asystent, który wykonuje część zadania w osobnej rozmowie.</li><li><strong>5 minut</strong> także wtedy, gdy po przekroczeniu limitu korzystasz z płatnych kredytów lub używasz klucza API. Taki klucz pozwala programowi łączyć się z Claude’em i osobno rozliczać zużycie.</li></ul>
+      <p><strong>Zmierzyłem pracę pomocnika.</strong> Jego pamięć podręczna wygasała po 5 minutach bezczynności.</p>
+      <h2>Dlaczego krótkie pytanie zużywa tyle limitu?</h2>
+      <p>Załóżmy, że Claude zmniejsza zdjęcia. Chcesz tylko wiedzieć, ile plików jest gotowych. Tymczasem przy każdym kroku Claude Code wysyła całą rozmowę, łącznie z wynikami wcześniejszych poleceń.</p>
+      <p>Dopóki pamięć podręczna jest świeża, ponowne odczytanie tej samej treści kosztuje znacznie mniej. Każde skorzystanie z pamięci uruchamia odliczanie od początku. Gdy czas minie, kolejne sprawdzenie wymaga przetworzenia całości od nowa.</p>
+      <h2>Zrób to teraz</h2>
+      <p>Dopisz zasadę do <code>CLAUDE.md</code>. To plik z instrukcjami, który Claude Code czyta na początku rozmowy.</p>
+      <ol><li>Wklej poniższy fragment do pola wiadomości w Claude Code.</li><li>W tej samej wiadomości poproś Claude’a, żeby dopisał tekst do <code>CLAUDE.md</code> w głównym folderze projektu i pokazał, co zapisał.</li><li>Sprawdź, czy pod nagłówkiem „Długie zadania” widzisz cały wklejony tekst.</li></ol>
+      <div class="guide-copy"><pre><code>## Długie zadania
+- Polecenie, które potrwa dłużej niż 5 minut, uruchom w tle i poczekaj na powiadomienie o zakończeniu.
+- Nie zaglądaj do niego co kilka minut i nie zlecaj pomocnikowi samego czekania.
+- Po zakończeniu pokaż wynik i błędy, bez całego dziennika.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <p>W następnej rozmowie zwróć uwagę, czy Claude uruchamia zadanie w tle bez ciągłego sprawdzania postępu, a na koniec podaje wynik i ewentualne błędy. <strong>Nie zamykaj Claude Code.</strong> Zamknięcie programu kończy zadania w tle.</p>
+      <h2>Co zmierzyłem</h2>
+      <figure class="guide-board"><img src="../../../guides/plansze/claude-code-usage-limit-after-break-pl.png" width="1080" height="1350" loading="lazy" alt="Ile kosztuje zajrzenie do długiego zadania. 0,07 USD do 5 minut od poprzedniego sprawdzenia. 0,75 USD po dłuższej przerwie. Pomocnik Claude Code (Opus 5.6), 28-29 grudnia 2026. 12 i 8 sprawdzeń, środkowe wartości według cennika API."></figure>
+      <p>28-29 grudnia 2026 obserwowałem, jak pomocnik na modelu Opus 5.6 co jakiś czas sprawdzał to samo długie zadanie. Jego rozmowa liczyła około 150 tys. tokenów. Token to mały fragment tekstu, na przykład część słowa.</p>
+      <p>Zużycie przeliczyłem według cennika API z 29.12.2026. Te kwoty nie są rachunkiem.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Przerwa między sprawdzeniami</th><th scope="col">Liczba sprawdzeń</th><th scope="col">Zakres</th><th scope="col">Środkowa wartość</th></tr></thead><tbody><tr><th scope="row">Do 5 minut</th><td>12</td><td>0,05-0,13 USD</td><td>0,07 USD</td></tr><tr><th scope="row">Ponad 5 minut</th><td>8</td><td>0,52-0,79 USD</td><td>0,75 USD</td></tr></tbody></table>
+      <p>Po dłuższej przerwie środkowa wartość była około 10 razy wyższa. Z całego zużycia pomocnika, czyli 8,1 USD, na 8 takich sprawdzeń przypadło 5,8 USD. Żadne z nich nie przyspieszyło zadania.</p>
+      <p>To mała próba. U ciebie wynik będzie inny. Ponowne czytanie całości może też szybciej zużywać limit abonamentu. W dokumentacji Anthropic nie znalazłem dokładnego przelicznika z USD na część limitu.</p>
+      <h2>Kiedy to nie działa</h2>
+      <p>W zwykłej rozmowie w ramach abonamentu kilkuminutowa przerwa sama w sobie nie powoduje wygaśnięcia pamięci. Na części kont Claude Code może sam sprawdzać zadanie w tle, jeśli przez dłuższy czas nie pojawiają się nowe wyniki.</p>
+      <p>Po dłuższej przerwie nowy temat zacznij w nowej rozmowie, o czym piszę w <a href="https://limitwatcher.app/pl/poradniki/okno-kontekstu-claude-code/">poradniku o oknie kontekstu Claude Code</a>.</p>
+      <h2>W Codexie</h2>
+      <p>Żeby limit wystarczył na dłużej, pisz krótkie, precyzyjne polecenia i dołączaj tylko pliki potrzebne do zadania. W Codexie tego nie mierzyłem.</p>
+      <h2>Źródła</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/prompt-caching#which-ttl-each-request-gets">Anthropic o pamięci podręcznej</a></li><li><a href="https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session">Anthropic o długich rozmowach</a></li><li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands">Anthropic o poleceniach w tle</a></li><li><a href="https://learn.chatgpt.com/docs/pricing#what-can-i-do-to-make-my-usage-limits-last-longer">OpenAI o limitach Codexa</a></li></ul>
+      <p><a href="https://limitwatcher.app/pl/">AI Limit Watcher</a> pokazuje na Macu, ile limitu Claude Code i Codexa zostało i kiedy wróci.</p>
+      <p class="guide-back"><a href="../">Wszystkie poradniki</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Zrobił Marcin Krokowski. Błędy, pomysły i pretensje: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Claude Code MCP: how many tools does a subagent need?</title>
+  <meta name="description" content="I compared two types of Claude Code subagents at startup. Use my prompt to create a helper with a short tool list for everyday file tasks.">
+  <link rel="canonical" href="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/claude-mcp-pomocnicy/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Claude Code MCP: how many tools does a subagent need?">
+  <meta property="og:description" content="I compared two types of Claude Code subagents at startup. Use my prompt to create a helper with a short tool list for everyday file tasks.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../brand.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script defer src="../copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Claude Code MCP: how many tools does a subagent need?",
+      "description": "I compared two types of Claude Code subagents at startup. Use my prompt to create a helper with a short tool list for everyday file tasks.",
+      "image": "https://limitwatcher.app/guides/plansze/claude-code-mcp-subagents-en.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://limitwatcher.app/guides/claude-code-mcp-subagents/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Guides</a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../pl/poradniki/claude-mcp-pomocnicy/" lang="pl" hreflang="pl">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Claude Code MCP: how many tools does a subagent need?</h1>
+      <p class="lead">Give Claude Code subagents a short tool list for everyday file searches. A subagent is an assistant that handles part of a task for Claude.</p>
+      <h2>Should you disconnect everything?</h2>
+      <p>Say a meeting time changed. You updated the invitation, but which drafts still mention the old time? Your helper can search the folder while you leave email and calendar connected.</p>
+      <p>MCP is a standard for connecting Claude Code to other services. An MCP server provides tools like inbox search. The connection to a service is called a connector.</p>
+      <p>Last year, a common tip was to disconnect everything because MCP tools crowded out the conversation. Today, a regular Claude Code chat starts with just tool names and server instructions by default. Full descriptions load as needed.</p>
+      <p>I ran <code>/context</code> to see what was taking up space. Almost every MCP tool showed up as <code>deferred</code>, meaning its description hadn’t loaded yet.</p>
+      <p>I saw a much bigger difference when subagents started up. Each gets its own instructions and tools but shares your chat’s usage limit.</p>
+      <h2>Do this now</h2>
+      <ol><li>Open Claude Code in a folder containing drafts. Paste this into the chat and send it:</li></ol>
+      <div class="guide-copy"><pre><code>Create a personal subagent named light-helper in ~/.claude/agents/light-helper.md.
+It should read files, search their contents, and make simple edits only when I ask.
+Set the model to sonnet and use exactly this tool list:
+tools: Read, Glob, Grep, Bash, Edit, Write
+Show me the file after you save it.</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <ol start="2"><li>Compare the name, model, and tools below. The description can vary. No need to paste this example:</li></ol>
+      <div class="guide-sample"><pre><code>---
+name: light-helper
+description: Reads files, searches for text, and makes simple edits.
+model: sonnet
+tools: Read, Glob, Grep, Bash, Edit, Write
+---
+Only change files when explicitly asked.</code></pre></div>
+      <ol start="3"><li>In the same chat, ask “Use the light-helper subagent to find files containing the word ‘meeting’. Don’t change anything.”</li><li>Look for <code>light-helper</code> and a brief task description. That confirms it ran, even with no matches. If Claude can’t find it, restart Claude Code and ask again.</li></ol>
+      <h2>What I measured</h2>
+      <figure class="guide-board"><img src="../../guides/plansze/claude-code-mcp-subagents-en.png" width="1080" height="1350" loading="lazy" alt="What a subagent reads before it starts. 64k tokens with all tools and connectors. 17k tokens with a short tool list. Claude Code, December 29, 2026. 14 and 91 runs, over 20 connectors. Small sample."></figure>
+      <p>I collected data on December 28-29, 2026. For the December 29 runs below, I measured the text each subagent received before doing any work. A token is a piece of text, sometimes part of a word.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Subagent</th><th scope="col">Runs</th><th scope="col">Tokens at startup</th></tr></thead><tbody><tr><th scope="row">General-purpose, all tools and connectors</th><td>14</td><td>63.7k</td></tr><tr><th scope="row">Short tool list</th><td>91</td><td>16.6k</td></tr></tbody></table>
+      <p>The general-purpose subagent started with almost 4 times as much text. Results with fewer tools barely varied. These were different subagent types, so I can’t attribute the entire gap to tool descriptions.</p>
+      <p>My sample was small, with over 20 connectors enabled. Your results will differ. With two connectors, I’d expect a much smaller gap.</p>
+      <p>Claude rereads previous text at every step. A cache holds previously processed text, so it costs less to read again while cached.</p>
+      <h2>When this won’t work</h2>
+      <p>This helper lacks email and calendar tools. Ask the general-purpose subagent to check your calendar. You can disable unused MCP servers in <code>/mcp</code>.</p>
+      <h2>In Codex</h2>
+      <p>Codex documentation recommends limiting MCP servers because each adds content to messages and uses more of your limit. I didn’t measure this in Codex.</p>
+      <h2>Sources</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search">How Claude Code loads MCP tools</a></li><li><a href="https://code.claude.com/docs/en/sub-agents">Creating a custom subagent</a></li><li><a href="https://code.claude.com/docs/en/costs">Token usage in Claude Code</a></li><li><a href="https://learn.chatgpt.com/docs/pricing#what-can-i-do-to-make-my-usage-limits-last-longer">Codex usage limits</a></li></ul>
+      <p><a href="https://limitwatcher.app/">AI Limit Watcher</a> for Mac shows how much usage you have left in Claude Code and Codex and when your limits reset.</p>
+      <p class="guide-back"><a href="../">All guides</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Built by Marcin Krokowski. Bugs, ideas and complaints: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>

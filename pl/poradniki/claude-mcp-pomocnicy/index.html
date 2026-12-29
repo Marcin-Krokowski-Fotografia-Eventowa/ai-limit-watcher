@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Serwery MCP w Claude Code: ile narzędzi dać pomocnikowi?</title>
+  <meta name="description" content="Zmierzyłem, ile tekstu dostaje pomocnik w Claude Code na starcie. Wklej gotowe polecenie i załóż pomocnika do pracy z plikami.">
+  <link rel="canonical" href="https://limitwatcher.app/pl/poradniki/claude-mcp-pomocnicy/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/claude-mcp-pomocnicy/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/claude-code-mcp-subagents/">
+  <link rel="icon" href="../../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/pl/poradniki/claude-mcp-pomocnicy/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Serwery MCP w Claude Code: ile narzędzi dać pomocnikowi?">
+  <meta property="og:description" content="Zmierzyłem, ile tekstu dostaje pomocnik w Claude Code na starcie. Wklej gotowe polecenie i załóż pomocnika do pracy z plikami.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../brand.css">
+  <link rel="stylesheet" href="../../../guides/guides.css">
+  <script defer src="../../../guides/copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Serwery MCP w Claude Code: ile narzędzi dać pomocnikowi?",
+      "description": "Zmierzyłem, ile tekstu dostaje pomocnik w Claude Code na starcie. Wklej gotowe polecenie i załóż pomocnika do pracy z plikami.",
+      "image": "https://limitwatcher.app/guides/plansze/claude-code-mcp-subagents-pl.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "pl",
+      "mainEntityOfPage": "https://limitwatcher.app/pl/poradniki/claude-mcp-pomocnicy/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Poradniki</a>
+      <nav class="lang-switch" aria-label="Język">
+        <a href="../../../guides/claude-code-mcp-subagents/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="pl" hreflang="pl" aria-current="page">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Serwery MCP w Claude Code: ile narzędzi dać pomocnikowi?</h1>
+      <p class="lead">Do szukania w plikach załóż w Claude Code pomocnika z krótką listą narzędzi. Taki pomocnik, zwany też subagentem, to osobny asystent, któremu Claude zleca część pracy.</p>
+      <h2>Czy trzeba odłączać wszystko?</h2>
+      <p>Wyobraź sobie, że zmieniła się godzina spotkania. W zaproszeniu jest już nowa godzina, ale w których tekstach została stara? Do przejrzenia tekstów w folderze wystarczy dostęp do plików. Pocztę i kalendarz możesz zostawić podłączone na później.</p>
+      <p>MCP to sposób, w jaki Claude Code łączy się z innymi usługami. To serwer MCP udostępnia narzędzia, na przykład do przeszukiwania poczty. Połączenie z konkretną usługą nazywam tu konektorem.</p>
+      <p>Rok temu często radzono odłączyć wszystko, bo MCP zajmuje za dużo miejsca w rozmowie. Dziś w zwykłej rozmowie Claude Code domyślnie wczytuje na początku nazwy narzędzi i instrukcje serwerów. Pełne opisy narzędzi pobiera dopiero wtedy, gdy ich potrzebuje.</p>
+      <p>Sprawdziłem to u siebie poleceniem <code>/context</code>, które pokazuje, co zajmuje miejsce w rozmowie. Przy prawie wszystkich narzędziach MCP widziałem oznaczenie <code>deferred</code>. Claude odłożył wczytanie opisu na później.</p>
+      <p>Dużą różnicę zobaczyłem przy uruchamianiu pomocników. Każdy dostaje własne instrukcje i zestaw narzędzi, a jego praca zużywa ten sam limit co twoja rozmowa z Claude.</p>
+      <h2>Zrób to teraz</h2>
+      <ol><li>Otwórz Claude Code w folderze ze swoimi tekstami. Wklej do rozmowy to polecenie i wyślij:</li></ol>
+      <div class="guide-copy"><pre><code>Utwórz mojego pomocnika lekki-pomocnik w pliku ~/.claude/agents/lekki-pomocnik.md.
+Ma czytać pliki, szukać w nich tekstu i wprowadzać proste zmiany tylko na moją prośbę.
+Ustaw model sonnet i wpisz dokładnie tę listę narzędzi:
+tools: Read, Glob, Grep, Bash, Edit, Write
+Po zapisaniu pokaż mi zawartość pliku.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <ol start="2"><li>Porównaj nazwę, model i listę narzędzi. Opis może brzmieć inaczej. Ten przykład służy tylko do porównania:</li></ol>
+      <div class="guide-sample"><pre><code>---
+name: lekki-pomocnik
+description: Czyta pliki, szuka tekstu i wprowadza proste zmiany.
+model: sonnet
+tools: Read, Glob, Grep, Bash, Edit, Write
+---
+Zmieniaj pliki tylko na wyraźną prośbę.</code></pre></div>
+      <ol start="3"><li>W tej samej rozmowie wpisz „Użyj pomocnika lekki-pomocnik i sprawdź, w których plikach jest słowo «spotkanie». Niczego nie zmieniaj”.</li><li>Poszukaj w rozmowie nazwy <code>lekki-pomocnik</code> z krótkim opisem zadania. To znak, że ruszył, nawet jeśli nie znalazł słowa. Jeśli Claude nie widzi pomocnika, uruchom Claude Code ponownie i powtórz prośbę.</li></ol>
+      <h2>Co zmierzyłem</h2>
+      <figure class="guide-board"><img src="../../../guides/plansze/claude-code-mcp-subagents-pl.png" width="1080" height="1350" loading="lazy" alt="Ile czyta pomocnik, zanim zacznie pracę. 64 tys. tokenów, gdy ma wszystkie narzędzia i konektory. 17 tys. tokenów, gdy ma krótką listę narzędzi. Claude Code, 29 grudnia 2026. 14 i 91 uruchomień, ponad 20 konektorów. Mała próba."></figure>
+      <p>Pomiary robiłem 28-29 grudnia 2026 roku. W tabeli pokazuję wyniki z 29 grudnia. Sprawdziłem, ile tekstu dostał pomocnik w pierwszym kroku, zanim cokolwiek zrobił. Token to mały fragment tekstu, na przykład część słowa.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Pomocnik</th><th scope="col">Uruchomienia</th><th scope="col">Tokeny na starcie</th></tr></thead><tbody><tr><th scope="row">Ogólny, wszystkie narzędzia i konektory</th><td>14</td><td>63,7 tys.</td></tr><tr><th scope="row">Z krótką listą narzędzi</th><td>91</td><td>16,6 tys.</td></tr></tbody></table>
+      <p>Pomocnik ogólny dostawał prawie 4 razy więcej tekstu. Przy krótkiej liście wyniki były niemal identyczne. Porównałem dwa różne typy pomocników, więc nie mogę przypisać całej różnicy opisom narzędzi.</p>
+      <p>To mała próba. U mnie jest podłączonych ponad 20 konektorów. U ciebie wynik będzie inny, a przy dwóch konektorach spodziewam się dużo mniejszej różnicy.</p>
+      <p>Przy każdym kolejnym kroku Claude jeszcze raz czyta wcześniejszy tekst. Pamięć podręczna przechowuje już przetworzony tekst, dzięki czemu ponowny odczyt jest tańszy, dopóki kopia jest dostępna.</p>
+      <h2>Kiedy to nie działa</h2>
+      <p>Pomocnik z tą listą nie ma narzędzi MCP do poczty ani kalendarza. Jeśli chcesz sprawdzić godzinę spotkania w kalendarzu, poproś o to pomocnika ogólnego. Nieużywany serwer MCP możesz wyłączyć w <code>/mcp</code>.</p>
+      <h2>W Codexie</h2>
+      <p>Autorzy dokumentacji Codexa radzą ograniczyć liczbę serwerów MCP, bo każdy dodaje treść do wiadomości i zużywa część limitu. Tego w Codexie nie mierzyłem.</p>
+      <h2>Źródła</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search">Jak Claude Code wczytuje narzędzia MCP</a></li><li><a href="https://code.claude.com/docs/en/sub-agents">Tworzenie własnego pomocnika</a></li><li><a href="https://code.claude.com/docs/en/costs">Zużycie tokenów w Claude Code</a></li><li><a href="https://learn.chatgpt.com/docs/pricing#what-can-i-do-to-make-my-usage-limits-last-longer">Limity w Codexie</a></li></ul>
+      <p><a href="https://limitwatcher.app/pl/">AI Limit Watcher</a> pokazuje na Macu, ile limitu Claude Code i Codexa zostało i kiedy wróci.</p>
+      <p class="guide-back"><a href="../">Wszystkie poradniki</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Zrobił Marcin Krokowski. Błędy, pomysły i pretensje: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>

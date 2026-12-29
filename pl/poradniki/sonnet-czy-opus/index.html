@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sonnet czy Opus do małych zadań w Claude Code?</title>
+  <meta name="description" content="Do drobnej poprawki wybieram Sonneta przed pierwszą wiadomością. Sprawdź, jak go ustawić w Claude Code na stałe albo tylko na tę rozmowę.">
+  <link rel="canonical" href="https://limitwatcher.app/pl/poradniki/sonnet-czy-opus/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/sonnet-czy-opus/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <link rel="icon" href="../../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/pl/poradniki/sonnet-czy-opus/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Sonnet czy Opus do małych zadań w Claude Code?">
+  <meta property="og:description" content="Do drobnej poprawki wybieram Sonneta przed pierwszą wiadomością. Sprawdź, jak go ustawić w Claude Code na stałe albo tylko na tę rozmowę.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../brand.css">
+  <link rel="stylesheet" href="../../../guides/guides.css">
+  <script defer src="../../../guides/copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Sonnet czy Opus do małych zadań w Claude Code?",
+      "description": "Do drobnej poprawki wybieram Sonneta przed pierwszą wiadomością. Sprawdź, jak go ustawić w Claude Code na stałe albo tylko na tę rozmowę.",
+      "image": "https://limitwatcher.app/guides/plansze/sonnet-or-opus-pl.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "pl",
+      "mainEntityOfPage": "https://limitwatcher.app/pl/poradniki/sonnet-czy-opus/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Poradniki</a>
+      <nav class="lang-switch" aria-label="Język">
+        <a href="../../../guides/sonnet-or-opus/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="pl" hreflang="pl" aria-current="page">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Sonnet czy Opus do małych zadań w Claude Code?</h1>
+      <p class="lead">Jeśli wiesz dokładnie, co chcesz poprawić, i łatwo sprawdzisz wynik, zacznij nową rozmowę w Claude Code od Sonneta. Wybierz go, zanim wyślesz pierwszą prośbę.</p>
+      <h2>Co dla mnie znaczy „małe zadanie”?</h2>
+      <p>Na stronie masz przycisk z napisem „Więcej”. Chcesz zmienić napis na „Zobacz zdjęcia” i zostawić ten sam link. Po poprawce wystarczy przeczytać napis i kliknąć przycisk. Jeśli widzisz nowy napis i otwiera się ta sama galeria, to wszystko.</p>
+      <p>A jeśli goście nie mogą otworzyć galerii i nie wiesz, dlaczego tak się dzieje? Prośba jest równie krótka, ale tym razem trzeba znaleźć przyczynę. Do takiej pracy wybrałbym Opusa.</p>
+      <p>Sonnet i Opus to modele, czyli wersje Claude’a, którym możesz powierzyć zadanie. Anthropic zaleca zaczynać od Opusa przy większości prac programistycznych i przy trudnych zadaniach wymagających wielu kroków. Do lżejszych prac o jasno określonym zakresie poleca tańszego Sonneta. <strong>Moja rada dotyczy tylko tych lżejszych prac.</strong></p>
+      <p>Dlaczego otwieram nową rozmowę? Claude Code korzysta z pamięci podręcznej, dzięki której model może wykorzystać wcześniejszą pracę bez ponownego czytania tych samych wiadomości. Każdy model ma osobną pamięć podręczną. Jeśli zmienisz model w połowie rozmowy, przy kolejnej wiadomości nowy model przeczyta od początku całą dotychczasową rozmowę. Do zmiany napisu na przycisku nie potrzebuję historii pracy nad galerią.</p>
+      <h2>Zrób to teraz</h2>
+      <p>Terminal to okno, w którym wpisujesz polecenia. W terminalu polecenie z nazwą modelu <strong>zapisuje wybór także na następne rozmowy</strong>. Wariant jednorazowy znajdziesz pod instrukcją.</p>
+      <ol><li>Otwórz nową rozmowę w Claude Code.</li><li>Zanim opiszesz zadanie, wklej poniższe polecenie tam, gdzie wpisujesz wiadomości, i naciśnij Enter.<div class="guide-copy"><pre><code>/model sonnet</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div></li><li>Wpisz <code>/status</code>. Jeśli przy nazwie modelu widzisz Sonnet, możesz wysłać prośbę.</li></ol>
+      <p><strong>Tylko na tę rozmowę?</strong> W drugim kroku wpisz samo <code>/model</code>. Na liście przejdź do wiersza Sonnet i naciśnij <code>s</code>. Domyślny model pozostanie bez zmian.</p>
+      <p><strong>W aplikacji na komputerze</strong> otwórz nową rozmowę i wybierz Sonneta z listy przy polu wiadomości, zanim napiszesz, co chcesz zrobić.</p>
+      <h2>Co zmierzyłem</h2>
+      <figure class="guide-board"><img src="../../../guides/plansze/sonnet-or-opus-pl.png" width="1080" height="1350" loading="lazy" alt="Małe zadanie? Zacznij od Sonneta. 4 z 8 małych zmian Opusa miało uwagi w recenzji. 9 z 20 małych zmian Sonneta miało uwagi w recenzji. 28 małych zmian, 28-29 grudnia 2026. Różne zadania, mała próba."></figure>
+      <p>W dniach 28-29 grudnia 2026 sprawdziłem wyniki pierwszej niezależnej recenzji 28 małych zmian. Policzyłem zmiany, przy których pojawiła się choć jedna uwaga.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Model</th><th scope="col">Zmiany z uwagami</th><th scope="col">Poważne uwagi</th></tr></thead><tbody><tr><th scope="row">Opus</th><td>4 z 8</td><td>jedna</td></tr><tr><th scope="row">Sonnet</th><td>9 z 20</td><td>brak</td></tr></tbody></table>
+      <p>W obu przypadkach uwagi dostała mniej więcej połowa zmian.</p>
+      <p>Średnie zużycie na drobne zadanie przeliczyłem według cennika API. To stawki za korzystanie z modelu za pośrednictwem innych programów. Podane kwoty nie są rachunkiem za abonament.</p>
+      <p>Przy Opusie średnia wyniosła <strong>0,93 USD</strong> za zadanie (12 prac). Przy Sonnecie z wysokim poziomem wysiłku (effort high) wyszło <strong>0,45 USD</strong> (21 prac). Poziom wysiłku określa, jak dużo namysłu model może poświęcić zadaniu. Modele dostały różne zadania, więc nie da się przypisać całej różnicy wyborowi modelu.</p>
+      <p>W osobnej próbie modele dostały 36 opisów zadań. Czy dane zadanie da się wykonać jeszcze dziś? Odpowiedzi ocenił Opus, nie wiedząc, który model je napisał. Haiku przy wysokim poziomie wysiłku trafnie ocenił 14 z 36 zadań. Sonnet przy niskim poziomie wysiłku trafił w 30 z 36 przypadków. Do takiej oceny najtańszy model nie zawsze wystarcza.</p>
+      <p>Próby były małe. U ciebie wyniki będą inne.</p>
+      <h2>Kiedy to nie działa</h2>
+      <p>Jeśli Sonnet nie daje sobie rady, sięgam po Opusa. Przy dużym zadaniu albo gdy pomyłka może kosztować pieniądze lub zagrozić bezpieczeństwu, wybieram Opusa od razu.</p>
+      <h2>W Codexie</h2>
+      <p>W rozmowie z Codexem w terminalu możesz wybrać model poleceniem <code>/model</code>. W Codexie tego nie mierzyłem.</p>
+      <h2>Źródła</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/costs#choose-the-right-model">Jak Anthropic radzi dobierać model</a></li><li><a href="https://code.claude.com/docs/en/model-config">Wybór modelu w Claude Code</a></li><li><a href="https://code.claude.com/docs/en/prompt-caching#switching-models">Co się dzieje po zmianie modelu</a></li><li><a href="https://learn.chatgpt.com/docs/models">Wybór modelu w Codexie</a></li></ul>
+      <p><a href="https://limitwatcher.app/pl/">AI Limit Watcher</a> pokazuje na Macu, ile limitu Claude Code i Codexa zostało i kiedy wróci.</p>
+      <p class="guide-back"><a href="../">Wszystkie poradniki</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Zrobił Marcin Krokowski. Błędy, pomysły i pretensje: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>
