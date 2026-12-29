@@ -70,8 +70,14 @@
       <p>Dopóki pamięć podręczna jest świeża, ponowne odczytanie tej samej treści kosztuje znacznie mniej. Każde skorzystanie z pamięci uruchamia odliczanie od początku. Gdy czas minie, kolejne sprawdzenie wymaga przetworzenia całości od nowa.</p>
       <h2>Zrób to teraz</h2>
       <p>Dopisz zasadę do <code>CLAUDE.md</code>. To plik z instrukcjami, który Claude Code czyta na początku rozmowy.</p>
-      <ol><li>Wklej poniższy fragment do pola wiadomości w Claude Code.</li><li>W tej samej wiadomości poproś Claude’a, żeby dopisał tekst do <code>CLAUDE.md</code> w głównym folderze projektu i pokazał, co zapisał.</li><li>Sprawdź, czy pod nagłówkiem „Długie zadania” widzisz cały wklejony tekst.</li></ol>
-      <div class="guide-copy"><pre><code>## Długie zadania
+      <ol><li>Otwórz Claude Code w folderze projektu, wklej cały poniższy prompt i wyślij.</li><li>Przeczytaj tekst, który pokaże Claude. Jeśli się zgadza, odpisz „tak”.</li></ol>
+      <div class="guide-copy"><pre><code>Chcę dodać stałą zasadę do pliku CLAUDE.md w głównym folderze tego projektu. Jeśli jest tam tylko AGENTS.md, użyj AGENTS.md.
+
+Najpierw przeczytaj ten plik, jeśli istnieje. Potem pokaż mi dokładny tekst, który chcesz dopisać, i poczekaj, aż napiszę „tak”. Dopiero wtedy dopisz go na końcu pliku. Niczego w nim nie usuwaj ani nie poprawiaj. Jeśli podobna zasada już tam jest, pokaż mi ją i niczego nie dopisuj.
+
+Treść zasady:
+
+## Długie zadania
 - Polecenie, które potrwa dłużej niż 5 minut, uruchom w tle i poczekaj na powiadomienie o zakończeniu.
 - Nie zaglądaj do niego co kilka minut i nie zlecaj pomocnikowi samego czekania.
 - Po zakończeniu pokaż wynik i błędy, bez całego dziennika.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
@@ -84,6 +90,7 @@
       <p>Po dłuższej przerwie środkowa wartość była około 10 razy wyższa. Z całego zużycia pomocnika, czyli 8,1 USD, na 8 takich sprawdzeń przypadło 5,8 USD. Żadne z nich nie przyspieszyło zadania.</p>
       <p>To mała próba. U ciebie wynik będzie inny. Ponowne czytanie całości może też szybciej zużywać limit abonamentu. W dokumentacji Anthropic nie znalazłem dokładnego przelicznika z USD na część limitu.</p>
       <h2>Kiedy to nie działa</h2>
+      <p>Claude nieraz sam uruchamia długie polecenie w tle. W jednej krótkiej próbie zrobił to i z tą zasadą, i bez niej. Nie sprawdziłem jej jeszcze w kilkugodzinnej pracy.</p>
       <p>W zwykłej rozmowie w ramach abonamentu kilkuminutowa przerwa sama w sobie nie powoduje wygaśnięcia pamięci. Na części kont Claude Code może sam sprawdzać zadanie w tle, jeśli przez dłuższy czas nie pojawiają się nowe wyniki.</p>
       <p>Po dłuższej przerwie nowy temat zacznij w nowej rozmowie, o czym piszę w <a href="https://limitwatcher.app/pl/poradniki/okno-kontekstu-claude-code/">poradniku o oknie kontekstu Claude Code</a>.</p>
       <h2>W Codexie</h2>

@@ -70,8 +70,14 @@
       <p>Rereading unchanged text costs much less while the cache is fresh. Each use restarts the clock. Once the cache expires, the next check means processing everything again.</p>
       <h2>Do this now</h2>
       <p>Claude Code reads the instructions in <code>CLAUDE.md</code> when a conversation starts.</p>
-      <ol><li>Paste this block into the Claude Code message box.</li><li>In the same message, ask Claude to append it to <code>CLAUDE.md</code> in your project’s main folder and show the saved text.</li><li>Check that everything appears under “Long-running tasks.”</li></ol>
-      <div class="guide-copy"><pre><code>## Long-running tasks
+      <ol><li>Open Claude Code in your project folder, paste the whole prompt below, and send it.</li><li>Read the text Claude shows you. If it looks right, reply “yes”.</li></ol>
+      <div class="guide-copy"><pre><code>I want to add a standing rule to CLAUDE.md in this project’s main folder. If AGENTS.md is the only one there, use AGENTS.md.
+
+First, read that file if it exists. Then show me the exact text you plan to add and wait until I say “yes”. Only then append it to the end of the file. Don’t delete or edit anything already there. If a similar rule is already there, show it to me and add nothing.
+
+The rule:
+
+## Long-running tasks
 - Run commands that take more than 5 minutes in the background and wait for a completion notice.
 - Don’t check every few minutes or assign a subagent just to wait.
 - When done, show the result and any errors. Omit the full log.</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div>
@@ -84,6 +90,7 @@
       <p>After longer breaks, the middle value was about 10 times as high. Those 8 checks accounted for 5.8 USD of the subagent’s 8.1 USD total without speeding anything up.</p>
       <p>My sample was small. Your results will differ. Rereading everything can also drain your allowance faster. I found no exact conversion from dollars to plan usage in Anthropic’s documentation.</p>
       <h2>When this won’t help</h2>
+      <p>Claude sometimes runs long commands in the background on its own. In one short trial, it did so with and without this rule. I haven’t tested the rule in a session lasting several hours.</p>
       <p>Within your plan allowance, a few minutes away won’t make the cache expire in your main conversation. On some accounts, Claude Code automatically checks on background commands that go quiet.</p>
       <p>After a long break, start new topics in fresh conversations, as explained in my <a href="https://limitwatcher.app/guides/claude-code-context-window/">Claude Code context window guide</a>.</p>
       <h2>In Codex</h2>
