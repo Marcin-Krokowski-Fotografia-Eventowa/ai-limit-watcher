@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sonnet or Opus? Which Claude Code model fits a small job?</title>
+  <meta name="description" content="For a small edit, I choose Sonnet before sending the first request. Learn how to set it as your default in Claude Code or use it for one chat.">
+  <link rel="canonical" href="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/sonnet-czy-opus/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/guides/sonnet-or-opus/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Sonnet or Opus? Which Claude Code model fits a small job?">
+  <meta property="og:description" content="For a small edit, I choose Sonnet before sending the first request. Learn how to set it as your default in Claude Code or use it for one chat.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../brand.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script defer src="../copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Sonnet or Opus? Which Claude Code model fits a small job?",
+      "description": "For a small edit, I choose Sonnet before sending the first request. Learn how to set it as your default in Claude Code or use it for one chat.",
+      "image": "https://limitwatcher.app/guides/plansze/sonnet-or-opus-en.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://limitwatcher.app/guides/sonnet-or-opus/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Guides</a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../pl/poradniki/sonnet-czy-opus/" lang="pl" hreflang="pl">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Sonnet or Opus? Which Claude Code model fits a small job?</h1>
+      <p class="lead">For a small edit you can describe precisely and check yourself, start a new Claude Code chat with Sonnet. Pick it before you send your first request.</p>
+      <h2>What counts as a small task?</h2>
+      <p>Say you want a button to read “View photos” instead of “More” without changing its link. To check the edit, read the label and click the button. Does it still open the same gallery?</p>
+      <p>Fixing a gallery that won’t open sounds equally simple. But what if you don’t know why it broke? I’d start with Opus.</p>
+      <p>Sonnet and Opus are models, or versions of Claude. Anthropic recommends Opus for most coding and complex, multi-step tasks. It suggests the less expensive Sonnet for lighter, clearly defined work. <strong>That’s the only case I’m covering here.</strong></p>
+      <p>Why a fresh chat? Claude Code uses a cache, a way to save work so the model can skip rereading earlier messages. Each model has its own cache. If you switch models mid-chat, the new model reads the entire conversation from scratch on your next message. I don’t need the gallery’s history to rename a button.</p>
+      <h2>Do this now</h2>
+      <p>The terminal is the window where you type commands. <strong>This command also makes Sonnet your default for future chats.</strong> For a one-time choice, see the note after the steps.</p>
+      <ol><li>Open a new chat in Claude Code.</li><li>Before describing the task, paste this command where you normally type your message and press Enter.<div class="guide-copy"><pre><code>/model sonnet</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div></li><li>Type <code>/status</code>. If it lists Sonnet, send your request.</li></ol>
+      <p><strong>Just for this chat?</strong> In the second step, type only <code>/model</code>. Highlight Sonnet and press <code>s</code> to keep your usual default.</p>
+      <p><strong>Using the desktop app?</strong> In a new chat, select Sonnet from the menu by the message box before sending your request.</p>
+      <h2>What I measured</h2>
+      <figure class="guide-board"><img src="../../guides/plansze/sonnet-or-opus-en.png" width="1080" height="1350" loading="lazy" alt="Small task? Start with Sonnet. 4 of 8 small changes by Opus drew concerns in review. 9 of 20 small changes by Sonnet drew concerns in review. 28 small changes, December 28-29, 2026. Different tasks, small sample."></figure>
+      <p>On December 28-29, 2026, I checked the first independent review of 28 small changes. I counted changes with at least one concern.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Model</th><th scope="col">Changes flagged in review</th><th scope="col">Serious concerns</th></tr></thead><tbody><tr><th scope="row">Opus</th><td>4 out of 8</td><td>One</td></tr><tr><th scope="row">Sonnet</th><td>9 out of 20</td><td>None</td></tr></tbody></table>
+      <p>In both cases, about half of the changes drew a concern.</p>
+      <p>I calculated average usage per small task at API rates. These are the rates for using Claude through other software. The figures don’t represent a subscription bill.</p>
+      <p>Opus averaged <strong>USD 0.93</strong> per task (12 tasks). Sonnet at high effort averaged <strong>USD 0.45</strong> (21 tasks). Effort controls how much thought a model can give a task. The tasks differed, so this wasn’t a direct comparison.</p>
+      <p>In a separate test, each model got 36 task descriptions and had to say whether the task could be done that day. Opus graded the answers without knowing which model wrote them. Haiku at high effort judged correctly in 14 out of 36 cases. Sonnet at low effort got 30 out of 36 right. The cheapest model isn’t always reliable for these judgments.</p>
+      <p>These were small samples. Your results will differ.</p>
+      <h2>When this doesn’t work</h2>
+      <p>If Sonnet gets stuck, I switch to Opus. I start with Opus for a big job or when a mistake could cost money or put security at risk.</p>
+      <h2>In Codex</h2>
+      <p>When running Codex in a terminal, use <code>/model</code> to choose a model. I didn’t measure this in Codex.</p>
+      <h2>Sources</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/costs#choose-the-right-model">Anthropic’s advice on choosing a model</a></li><li><a href="https://code.claude.com/docs/en/model-config">Model selection in Claude Code</a></li><li><a href="https://code.claude.com/docs/en/prompt-caching#switching-models">What happens when you switch models</a></li><li><a href="https://learn.chatgpt.com/docs/models">Choosing a model in Codex</a></li></ul>
+      <p>On your Mac, <a href="https://limitwatcher.app/">AI Limit Watcher</a> shows how much of your Claude Code and Codex limits you have left and when they reset.</p>
+      <p class="guide-back"><a href="../">All guides</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Built by Marcin Krokowski. Bugs, ideas and complaints: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Why your Claude Code usage limit drops after a break</title>
+  <meta name="description" content="A quick check after a break can make Claude reread a long conversation. See what I measured with a subagent and get a rule to paste into CLAUDE.md.">
+  <link rel="canonical" href="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <link rel="alternate" hreflang="en" href="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <link rel="alternate" hreflang="pl" href="https://limitwatcher.app/pl/poradniki/limit-claude-code-po-przerwie/">
+  <link rel="alternate" hreflang="x-default" href="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Limit Watcher">
+  <meta property="og:url" content="https://limitwatcher.app/guides/claude-code-usage-limit-after-break/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:title" content="Why your Claude Code usage limit drops after a break">
+  <meta property="og:description" content="A quick check after a break can make Claude reread a long conversation. See what I measured with a subagent and get a rule to paste into CLAUDE.md.">
+  <meta property="og:image" content="https://limitwatcher.app/zrzuty/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Limit Watcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../brand.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script defer src="../copy.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Why your Claude Code usage limit drops after a break",
+      "description": "A quick check after a break can make Claude reread a long conversation. See what I measured with a subagent and get a rule to paste into CLAUDE.md.",
+      "image": "https://limitwatcher.app/guides/plansze/claude-code-usage-limit-after-break-en.png",
+      "author": {
+        "@type": "Person",
+        "name": "Marcin Krokowski"
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://limitwatcher.app/guides/claude-code-usage-limit-after-break/"
+    }
+  </script>
+</head>
+<body class="guides-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">AI Limit Watcher</a>
+      <a class="nav-link" href="../">Guides</a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../pl/poradniki/limit-claude-code-po-przerwie/" lang="pl" hreflang="pl">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guides-main">
+    <article>
+      <h1>Why your Claude Code usage limit drops after a break</h1>
+      <p class="lead">A quick check after a break can use more of your allowance because Claude Code may need to reread the entire conversation. I ask Claude to run long commands in the background and wait for a completion notice.</p>
+      <h2>How long can you step away?</h2>
+      <p>The prompt cache temporarily stores what Claude has already processed. Here’s how long it lasts by default.</p>
+      <ul><li><strong>About an hour</strong> in your main conversation within your subscription allowance.</li><li><strong>5 minutes</strong> for a subagent, even within that allowance. A subagent is a helper that handles part of your task in its own conversation.</li><li><strong>5 minutes</strong> if you use paid credits beyond your plan limit or an API key. An API key connects an app to Claude for separately billed usage.</li></ul>
+      <p><strong>I measured a subagent</strong> with a 5-minute cache.</p>
+      <h2>Why does a quick check matter?</h2>
+      <p>Say Claude is resizing photos. You just want a count. Claude Code sends the entire conversation at each step, including earlier results.</p>
+      <p>Rereading unchanged text costs much less while the cache is fresh. Each use restarts the clock. Once the cache expires, the next check means processing everything again.</p>
+      <h2>Do this now</h2>
+      <p>Claude Code reads the instructions in <code>CLAUDE.md</code> when a conversation starts.</p>
+      <ol><li>Paste this block into the Claude Code message box.</li><li>In the same message, ask Claude to append it to <code>CLAUDE.md</code> in your project’s main folder and show the saved text.</li><li>Check that everything appears under “Long-running tasks.”</li></ol>
+      <div class="guide-copy"><pre><code>## Long-running tasks
+- Run commands that take more than 5 minutes in the background and wait for a completion notice.
+- Don’t check every few minutes or assign a subagent just to wait.
+- When done, show the result and any errors. Omit the full log.</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <p>In a new conversation, look for Claude to run the command in the background without repeated checks, then report results and errors. <strong>Keep Claude Code open.</strong> Quitting stops background tasks.</p>
+      <h2>What I measured</h2>
+      <figure class="guide-board"><img src="../../guides/plansze/claude-code-usage-limit-after-break-en.png" width="1080" height="1350" loading="lazy" alt="What it costs to check on a long task. $0.07 within 5 minutes of the last check. $0.75 after a longer break. Claude Code subagent (Opus 5.6), December 28-29, 2026. 12 and 8 checks, middle values at API rates."></figure>
+      <p>On December 28-29, 2026, I tracked an Opus 5.6 subagent repeatedly checking a long-running task. Its conversation had about 150,000 tokens. A token is a piece of text, sometimes part of a word.</p>
+      <p>I priced usage at the API rates for December 29, 2026. These estimates aren’t a bill.</p>
+      <table class="guide-table"><thead><tr><th scope="col">Time since last check</th><th scope="col">Checks</th><th scope="col">Range</th><th scope="col">Middle value</th></tr></thead><tbody><tr><th scope="row">Up to 5 minutes</th><td>12</td><td>0.05-0.13 USD</td><td>0.07 USD</td></tr><tr><th scope="row">Over 5 minutes</th><td>8</td><td>0.52-0.79 USD</td><td>0.75 USD</td></tr></tbody></table>
+      <p>After longer breaks, the middle value was about 10 times as high. Those 8 checks accounted for 5.8 USD of the subagent’s 8.1 USD total without speeding anything up.</p>
+      <p>My sample was small. Your results will differ. Rereading everything can also drain your allowance faster. I found no exact conversion from dollars to plan usage in Anthropic’s documentation.</p>
+      <h2>When this won’t help</h2>
+      <p>Within your plan allowance, a few minutes away won’t make the cache expire in your main conversation. On some accounts, Claude Code automatically checks on background commands that go quiet.</p>
+      <p>After a long break, start new topics in fresh conversations, as explained in my <a href="https://limitwatcher.app/guides/claude-code-context-window/">Claude Code context window guide</a>.</p>
+      <h2>In Codex</h2>
+      <p>To stretch your allowance, give short, precise instructions and include only relevant files. I haven’t measured this in Codex.</p>
+      <h2>Sources</h2>
+      <ul><li><a href="https://code.claude.com/docs/en/prompt-caching#which-ttl-each-request-gets">Anthropic on cache lifetimes</a></li><li><a href="https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session">Anthropic on long conversations</a></li><li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands">Anthropic on background commands</a></li><li><a href="https://learn.chatgpt.com/docs/pricing#what-can-i-do-to-make-my-usage-limits-last-longer">OpenAI on Codex usage limits</a></li></ul>
+      <p><a href="https://limitwatcher.app/">AI Limit Watcher</a> for Mac shows your remaining Claude Code and Codex allowances and when they reset.</p>
+      <p class="guide-back"><a href="../">All guides</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Built by Marcin Krokowski. Bugs, ideas and complaints: <a href="mailto:kontakt@marcinkrokowski.com">kontakt@marcinkrokowski.com</a>.</p></div>
+  </footer>
+</body>
+</html>
