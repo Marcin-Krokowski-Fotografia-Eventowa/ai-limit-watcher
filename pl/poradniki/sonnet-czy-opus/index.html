@@ -71,6 +71,20 @@
       <ol><li>Otwórz nową rozmowę w Claude Code.</li><li>Zanim opiszesz zadanie, wklej poniższe polecenie tam, gdzie wpisujesz wiadomości, i naciśnij Enter.<div class="guide-copy"><pre><code>/model sonnet</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div></li><li>Wpisz <code>/status</code>. Jeśli przy nazwie modelu widzisz Sonnet, możesz wysłać prośbę.</li></ol>
       <p><strong>Tylko na tę rozmowę?</strong> W drugim kroku wpisz samo <code>/model</code>. Na liście przejdź do wiersza Sonnet i naciśnij <code>s</code>. Domyślny model pozostanie bez zmian.</p>
       <p><strong>W aplikacji na komputerze</strong> otwórz nową rozmowę i wybierz Sonneta z listy przy polu wiadomości, zanim napiszesz, co chcesz zrobić.</p>
+      <h2>Gotowy prompt: niech agent sam o tym pamięta</h2>
+      <p>Agent to tutaj Claude Code albo Codex. Ten prompt dopisze zasadę do pliku z instrukcjami, który agent czyta na początku każdej rozmowy w tym projekcie. Otwórz agenta w folderze projektu, wklej całość i wyślij.</p>
+      <div class="guide-copy"><pre><code>Chcę dodać stałą zasadę do instrukcji tego projektu. Jeśli jesteś Claude Code, użyj pliku CLAUDE.md w głównym folderze projektu, a gdy jest tam tylko AGENTS.md, użyj AGENTS.md. Jeśli jesteś Codexem, użyj AGENTS.md.
+
+Najpierw przeczytaj ten plik, jeśli istnieje. Potem pokaż mi dokładny tekst, który chcesz dopisać, i poczekaj, aż napiszę „tak”. Dopiero wtedy dopisz go na końcu pliku. Niczego w nim nie usuwaj ani nie poprawiaj. Jeśli podobna zasada już tam jest, pokaż mi ją i niczego nie dopisuj.
+
+Treść zasady:
+
+## Model do małych zadań
+- Małe zadanie ma jasno opisany wynik, który łatwo sprawdzić, na przykład zmiana napisu na przycisku.
+- Jeśli rozmowa zaczyna się od małego zadania, a działasz na droższym modelu, zanim zaczniesz, zaproponuj mi jednym zdaniem nową rozmowę z tańszym modelem. W Claude Code to Sonnet. Poczekaj na moją decyzję.
+- W trakcie rozmowy nie proponuj zmiany modelu.
+- Nie proponuj tańszego modelu, gdy trzeba znaleźć przyczynę błędu, zadanie jest duże albo pomyłka może kosztować pieniądze lub zagrozić bezpieczeństwu.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <p>Przeczytaj tekst, który pokaże agent. Jeśli się zgadza, odpisz „tak”. Zasada zadziała od następnej rozmowy. Agent tylko przypomina o wyborze, a model nadal zmieniasz ty.</p>
       <h2>Co zmierzyłem</h2>
       <figure class="guide-board"><img src="../../../guides/plansze/sonnet-or-opus-pl.png" width="1080" height="1350" loading="lazy" alt="Małe zadanie? Zacznij od Sonneta. 4 z 8 małych zmian Opusa miało uwagi w recenzji. 9 z 20 małych zmian Sonneta miało uwagi w recenzji. 28 małych zmian, 28-29 grudnia 2026. Różne zadania, mała próba."></figure>
       <p>W dniach 28-29 grudnia 2026 sprawdziłem wyniki pierwszej niezależnej recenzji 28 małych zmian. Policzyłem zmiany, przy których pojawiła się choć jedna uwaga.</p>
@@ -83,7 +97,7 @@
       <h2>Kiedy to nie działa</h2>
       <p>Jeśli Sonnet nie daje sobie rady, sięgam po Opusa. Przy dużym zadaniu albo gdy pomyłka może kosztować pieniądze lub zagrozić bezpieczeństwu, wybieram Opusa od razu.</p>
       <h2>W Codexie</h2>
-      <p>W rozmowie z Codexem w terminalu możesz wybrać model poleceniem <code>/model</code>. W Codexie tego nie mierzyłem.</p>
+      <p>W rozmowie z Codexem w terminalu możesz wybrać model poleceniem <code>/model</code>. Prompt z tej porady wypróbowałem po razie w Codexie po polsku i po angielsku. Za każdym razem zapytał o zgodę i dopisał zasadę do <code>AGENTS.md</code>. Zużycia w Codexie nie mierzyłem.</p>
       <h2>Źródła</h2>
       <ul><li><a href="https://code.claude.com/docs/en/costs#choose-the-right-model">Jak Anthropic radzi dobierać model</a></li><li><a href="https://code.claude.com/docs/en/model-config">Wybór modelu w Claude Code</a></li><li><a href="https://code.claude.com/docs/en/prompt-caching#switching-models">Co się dzieje po zmianie modelu</a></li><li><a href="https://learn.chatgpt.com/docs/models">Wybór modelu w Codexie</a></li></ul>
       <p><a href="https://limitwatcher.app/pl/">AI Limit Watcher</a> pokazuje na Macu, ile limitu Claude Code i Codexa zostało i kiedy wróci.</p>

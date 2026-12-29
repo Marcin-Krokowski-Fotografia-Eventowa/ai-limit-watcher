@@ -68,16 +68,19 @@
       <p>Sprawdziłem to u siebie poleceniem <code>/context</code>, które pokazuje, co zajmuje miejsce w rozmowie. Przy prawie wszystkich narzędziach MCP widziałem oznaczenie <code>deferred</code>. Claude odłożył wczytanie opisu na później.</p>
       <p>Dużą różnicę zobaczyłem przy uruchamianiu pomocników. Każdy dostaje własne instrukcje i zestaw narzędzi, a jego praca zużywa ten sam limit co twoja rozmowa z Claude.</p>
       <h2>Zrób to teraz</h2>
-      <ol><li>Otwórz Claude Code w folderze ze swoimi tekstami. Wklej do rozmowy to polecenie i wyślij:</li></ol>
-      <div class="guide-copy"><pre><code>Utwórz mojego pomocnika lekki-pomocnik w pliku ~/.claude/agents/lekki-pomocnik.md.
+      <ol><li>Otwórz Claude Code w folderze ze swoimi tekstami. Wklej do rozmowy ten prompt i wyślij:</li></ol>
+      <div class="guide-copy"><pre><code>Przygotuj mojego pomocnika lekki-pomocnik w pliku ~/.claude/agents/lekki-pomocnik.md.
 Ma czytać pliki, szukać w nich tekstu i wprowadzać proste zmiany tylko na moją prośbę.
+W opisie (description) napisz, że do takich zadań masz wybierać właśnie jego zamiast pomocnika ogólnego.
 Ustaw model sonnet i wpisz dokładnie tę listę narzędzi:
 tools: Read, Glob, Grep, Bash, Edit, Write
-Po zapisaniu pokaż mi zawartość pliku.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
-      <ol start="2"><li>Porównaj nazwę, model i listę narzędzi. Opis może brzmieć inaczej. Ten przykład służy tylko do porównania:</li></ol>
+
+Najpierw sprawdź, czy taki plik już istnieje. Jeśli tak, pokaż mi go i niczego nie zmieniaj.
+Jeśli go nie ma, pokaż mi całą treść nowego pliku i poczekaj, aż napiszę „tak”. Dopiero wtedy go zapisz.</code></pre><button type="button" hidden data-copied="Skopiowano" data-copy-failed="Tekst zaznaczony. Skopiuj go ręcznie.">Kopiuj</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <ol start="2"><li>Porównaj nazwę, model i listę narzędzi. Opis może brzmieć inaczej. Jeśli wszystko się zgadza, odpisz „tak”. Claude Code może jeszcze zapytać w osobnym oknie o zgodę na zapis. Sprawdź, czy chodzi o ten plik, i dopiero wtedy ją daj. Ten przykład służy tylko do porównania:</li></ol>
       <div class="guide-sample"><pre><code>---
 name: lekki-pomocnik
-description: Czyta pliki, szuka tekstu i wprowadza proste zmiany.
+description: Czyta pliki, szuka tekstu i wprowadza proste zmiany. Do takich zadań wybieraj go zamiast pomocnika ogólnego.
 model: sonnet
 tools: Read, Glob, Grep, Bash, Edit, Write
 ---

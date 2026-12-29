@@ -68,16 +68,19 @@
       <p>I ran <code>/context</code> to see what was taking up space. Almost every MCP tool showed up as <code>deferred</code>, meaning its description hadn’t loaded yet.</p>
       <p>I saw a much bigger difference when subagents started up. Each gets its own instructions and tools but shares your chat’s usage limit.</p>
       <h2>Do this now</h2>
-      <ol><li>Open Claude Code in a folder containing drafts. Paste this into the chat and send it:</li></ol>
-      <div class="guide-copy"><pre><code>Create a personal subagent named light-helper in ~/.claude/agents/light-helper.md.
+      <ol><li>Open Claude Code in a folder containing drafts. Paste this prompt into the chat and send it:</li></ol>
+      <div class="guide-copy"><pre><code>Prepare a personal subagent named light-helper in ~/.claude/agents/light-helper.md.
 It should read files, search their contents, and make simple edits only when I ask.
+In its description, say that you should choose it over the general-purpose subagent for these tasks.
 Set the model to sonnet and use exactly this tool list:
 tools: Read, Glob, Grep, Bash, Edit, Write
-Show me the file after you save it.</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div>
-      <ol start="2"><li>Compare the name, model, and tools below. The description can vary. No need to paste this example:</li></ol>
+
+First, check whether that file already exists. If it does, show it to me and change nothing.
+If it doesn’t, show me the full text of the new file and wait until I say “yes”. Only then save it.</code></pre><button type="button" hidden data-copied="Copied" data-copy-failed="Text selected. Copy it manually.">Copy</button><span class="visually-hidden" aria-live="polite"></span></div>
+      <ol start="2"><li>Compare the name, model, and tools below. The description can vary. If everything matches, reply “yes”. Claude Code may also show a separate permission request before saving. Check that it names this file before you approve it. No need to paste this example:</li></ol>
       <div class="guide-sample"><pre><code>---
 name: light-helper
-description: Reads files, searches for text, and makes simple edits.
+description: Reads files, searches for text, and makes simple edits. Choose it over the general-purpose subagent for these tasks.
 model: sonnet
 tools: Read, Glob, Grep, Bash, Edit, Write
 ---
